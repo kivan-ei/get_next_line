@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:12:06 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/02 12:24:56 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/02 12:56:03 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,6 @@
 #include <unistd.h>
 
 char *get_next_line(int fd);
-char *ft_strloop(char *str);
+void *ft_strloop(char *readstr, int i);
 
 #endif
