@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/02 12:56:18 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/02 15:41:35 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,36 +16,28 @@ void *ft_strloop(char *readstr, int i)
 {
 	int j;	
 	char *str;
-	if (readstr[i])
+	
+	str = malloc(BUFFER_SIZE * sizeof(char));
+	while (readstr[i] != '\n')
 	{
-		while (readstr[i] != '\n')
-		{
-			str[j] = readstr[i];
-			j++;
-			i++;
-		}
-		return (str);
+		str[j] = readstr[i];
+		j++;
+		i++;
 	}
+	return (str);
 	return (NULL);
 }
 
 char *get_next_line(int fd)
 {
-	static char *readstr;
+	static char readstr[BUFFER_SIZE];
 	static int i;
-	int buf;
 
-	buf = BUFFER_SIZE;
+	i = 0;
 	if (!fd)
 		return (NULL);
-	if (readstr[i] == '\0')
-	{
-		readstr = malloc((buf + 1) * sizeof(char));
-		if (!readstr)
-			return (NULL);
-		read(fd, readstr, buf);
-	}
-	ft_strloop(readstr, i);
+	read(fd, readstr, BUFFER_SIZE);
+	
 }
 
 
