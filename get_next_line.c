@@ -6,19 +6,19 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/03 14:41:15 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/03 15:28:41 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void *ft_realloc(char *str, int size)
+void *ft_realloc(char *str, int *size)
 {
 	char *ptr;
 	int i;
 
 	i = 0;
-	ptr = malloc(size * sizeof(char));
+	ptr = malloc(*size * sizeof(char));
 	while (str[i])
 	{
 		ptr[i] = str[i];
@@ -26,18 +26,7 @@ void *ft_realloc(char *str, int size)
 	}
 	return (ptr);
 }
-int ft_read(int fd, int size, int *i, char *buffer)
-{
-	if (*i == size)
-	{
-		size = read(fd, buffer, BUFFER_SIZE);
-		if (size == 0)
-			return (0);
-		if (size == -1)
-			return (ft_free(), 0); //free de gemallocte string die gemaakt word in andere functie
-	}
-	return (size);
-}
+
 char *get_next_line(int fd)
 {
 	static char buffer[BUFFER_SIZE];
@@ -45,29 +34,55 @@ char *get_next_line(int fd)
 	static int size;
 	char *str;
 	
-	size = ft_read(fd, size, &i, buffer);
-	str = ft_memcpy(buffer, &i, fd, size);
+	if (i == size)
+		size = read(fd, buffer, BUFFER_SIZE);
+	if (size == 0)
+		return (NULL);
+	if (size == -1)
+		return (NULL); //free de gemallocte string die gemaakt word in andere functie
+	str = ft_readcpy(buffer, &i, fd, &size);
 	return (str);
 }
-char *ft_memcpy(char *buffer, int *i, int fd, int size)
+
+char *ft_readcpy(char *buffer, int *i, int fd, int *size)
 {
 	int j;
 	char *str;
 
 	j = 0;
-	str = malloc(BUFFER_SIZE * sizeof(char));
+	str = malloc((BUFFER_SIZE + 1) * sizeof(char));
 	while (buffer[*i] != '\n')
 	{
-		if (*i == size)
+		if (*i == *size)
 		{
-			size = ft_read(fd, size, i, buffer);
+			*size = read(fd, buffer, BUFFER_SIZE);
 			*i = 0;
 		}
-		str[j++] = buffer[*i++];
+		str[j++] = buffer[(*i)++];
 	}
+	str[j++] = buffer[(*i)++];
+	str[j] = '\0';
 	return (str);
 }
+
 int main(void)
 {
-	
+	int		fd;
+	char	*line;
+
+	fd = open("test.txt", O_CREAT | O_TRUNC | O_RDWR, 0644);
+	if (fd < 0)
+		return (1);
+	write(fd, "ab\ncd\n", 6);
+	close(fd);
+	fd = open("test.txt", O_RDONLY);
+	if (fd < 0)
+		return (1);
+	while ((line = get_next_line(fd)) != NULL)
+	{
+		printf("%s", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
 }

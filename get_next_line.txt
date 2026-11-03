@@ -1,8 +1,1 @@
-check of fd correct is 
-malloc met de buffer size en met read het in de string zetten 
-string moet static zijn 
-door de string lopen tot \n
-opslaan waar je bent geeindigd
-de regel die je wilt returnen opslaan in een andere string en die returnen
-checken of er niet nog wat in de string staat van de volgende read en als dat niet een hele regel is 
-dan dat alvast in de string zetten die je wilt returnen en dan read weer in de static string doen en die dan weer lezen 
+ab\ncd\n

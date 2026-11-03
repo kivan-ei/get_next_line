@@ -6,7 +6,7 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:12:06 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/03 14:39:03 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/03 15:07:50 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@
 
 #include <stdlib.h>
 #include <unistd.h>
+#include <fcntl.h>
+#include <stdio.h>
 
 char *get_next_line(int fd);
-char *ft_memcpy(char *buffer, int *i, int fd, int size)
-void *ft_realloc(char *str, int size);
-int ft_read(int fd, int size, int *i, char *buffer);
-
+char *ft_readcpy(char *buffer, int *i, int fd, int *size);
+void *ft_realloc(char *str, int *size);
 #endif
