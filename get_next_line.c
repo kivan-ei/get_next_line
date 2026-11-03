@@ -3,14 +3,29 @@
 /*                                                        ::::::::            */
 /*   get_next_line.c                                    :+:    :+:            */
 /*                                                     +:+                    */
-/*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
+/*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/02 15:41:35 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/03 13:10:52 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+void *ft_realloc(char *str, int size)
+{
+	char *ptr;
+	int i;
+
+	i = 0;
+	ptr = malloc(size * sizeof(char));
+	while (str[i])
+	{
+		ptr[i] = str[i];
+		i++;
+	}
+	return (ptr);
+}
 
 void *ft_strloop(char *readstr, int i)
 {

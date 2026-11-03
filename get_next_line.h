@@ -3,10 +3,10 @@
 /*                                                        ::::::::            */
 /*   get_next_line.h                                    :+:    :+:            */
 /*                                                     +:+                    */
-/*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
+/*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:12:06 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/02 12:56:03 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/03 13:12:06 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,6 @@
 
 char *get_next_line(int fd);
 void *ft_strloop(char *readstr, int i);
+void *ft_realloc(char *str, int size);
 
 #endif
