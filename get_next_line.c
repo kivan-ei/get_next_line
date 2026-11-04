@@ -6,24 +6,25 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/04 14:35:33 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/04 15:49:02 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void *ft_realloc(char *str, int *size)
+char *ft_realloc(char *str, int size, int j)
 {
 	char *ptr;
 	int i;
 
 	i = 0;
-	ptr = malloc(*size * sizeof(char));
-	while (str[i])
+	ptr = malloc((size + 1) * sizeof(char));
+	while (i < j)
 	{
 		ptr[i] = str[i];
 		i++;
 	}
+	free(str);
 	return (ptr);
 }
 
@@ -44,7 +45,7 @@ char *get_next_line(int fd)
 	if (size == 0)
 		return (NULL);
 	if (size == -1)
-		return (NULL); //free de gemallocte string die gemaakt word in andere functie
+		return (NULL);
 	str = ft_readcpy(buffer, &i, fd, &size);
 	return (str);
 }
@@ -62,8 +63,11 @@ char *ft_readcpy(char *buffer, int *i, int fd, int *size)
 		{
 			*size = read(fd, buffer, BUFFER_SIZE);
 			if (*size == -1)
+			{
+				free(str);
 				return (NULL);
-			ft_realloc(str, j + size);
+			}
+			str = ft_realloc(str, (j + *size), j);
 			*i = 0;
 			continue ;
 		}
@@ -83,16 +87,16 @@ int main(void)
 	fd = open("test.txt", O_CREAT | O_TRUNC | O_RDWR, 0644);
 	if (fd < 0)
 		return (1);
-	write(fd, "\n\n\n", 3);
+	write(fd, "abcdefghijklmnopqrstuvwxyz", 26);
 	close(fd);
 	fd = open("test.txt", O_RDONLY);
 	while ((line = get_next_line(fd)) != NULL)
 	{
-		printf("[%s", line);
+		printf("[%s]", line);
 		free(line);
 	}
 	if (line == NULL)
-		printf("NULL\n");
+		printf("\nNULL\n");
 	close(fd);
 	return (0);
 }
