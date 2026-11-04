@@ -6,7 +6,7 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/04 13:12:25 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/04 14:35:33 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ char *get_next_line(int fd)
 	static int size;
 	char *str;
 	
+	if (fd < 0)
+		return (NULL);
 	if (i == size)
 	{
 		size = read(fd, buffer, BUFFER_SIZE);
@@ -54,11 +56,13 @@ char *ft_readcpy(char *buffer, int *i, int fd, int *size)
 
 	j = 0;
 	str = malloc((BUFFER_SIZE + 1) * sizeof(char));
-	while (buffer[*i] != '\n' && *i != *size)
+	while (buffer[*i] != '\n' && *size != 0)
 	{
 		if (*i == *size)
 		{
 			*size = read(fd, buffer, BUFFER_SIZE);
+			if (*size == -1)
+				return (NULL);
 			ft_realloc(str, j + size);
 			*i = 0;
 			continue ;
@@ -79,16 +83,16 @@ int main(void)
 	fd = open("test.txt", O_CREAT | O_TRUNC | O_RDWR, 0644);
 	if (fd < 0)
 		return (1);
-	write(fd, "ab\ncd", 5);
+	write(fd, "\n\n\n", 3);
 	close(fd);
 	fd = open("test.txt", O_RDONLY);
-	if (fd < 0)
-		return (1);
 	while ((line = get_next_line(fd)) != NULL)
 	{
-		printf("%s", line);
+		printf("[%s", line);
 		free(line);
 	}
+	if (line == NULL)
+		printf("NULL\n");
 	close(fd);
 	return (0);
 }

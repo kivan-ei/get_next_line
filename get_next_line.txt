@@ -7,3 +7,5 @@ Een ongeldig fd (-1 of 42) en standaardinvoer (0).
 valgrind --leak-check=full op alles hierboven.
 
 
+Alle punten van de testlijst van eerder: BUFFER_SIZE 1, 3, 10 en 9999, een leeg bestand, alleen lege regels, een lange regel, een ongeldig fd en stdin.
+Geheugen: compileer met -fsanitize=address of gebruik leaks --atExit -- ./a.out, want valgrind werkt niet op je Mac.
