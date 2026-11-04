@@ -6,14 +6,14 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:12:06 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/03 15:07:50 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/04 13:12:13 by kian          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 #ifndef BUFFER_SIZE
-# define BUFFER_SIZE 10
+# define BUFFER_SIZE 3
 #endif
 
 #include <stdlib.h>
