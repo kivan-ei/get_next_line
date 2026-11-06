@@ -6,7 +6,7 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:12:06 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/04 15:43:26 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/06 13:12:34 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@
 
 char *get_next_line(int fd);
 char *ft_readcpy(char *buffer, int *i, int fd, int *size);
-char *ft_realloc(char *str, int size, int j);
+void *ft_realloc(char *str, int size, int j);
 
 #endif

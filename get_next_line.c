@@ -6,20 +6,22 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/04 15:49:02 by kian          ########   odam.nl         */
+/*   Updated: 2026/11/06 13:15:26 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char *ft_realloc(char *str, int size, int j)
+void *ft_realloc(char *str, int new_size, int old_size)
 {
 	char *ptr;
 	int i;
 
 	i = 0;
-	ptr = malloc((size + 1) * sizeof(char));
-	while (i < j)
+	ptr = malloc((new_size + 1) * sizeof(char));
+	if (!ptr)
+		return (NULL);
+	while (i < old_size)
 	{
 		ptr[i] = str[i];
 		i++;
@@ -68,6 +70,8 @@ char *ft_readcpy(char *buffer, int *i, int fd, int *size)
 				return (NULL);
 			}
 			str = ft_realloc(str, (j + *size), j);
+			if (!str)
+				return (NULL);
 			*i = 0;
 			continue ;
 		}
@@ -79,24 +83,24 @@ char *ft_readcpy(char *buffer, int *i, int fd, int *size)
 	return (str);
 }
 
-int main(void)
-{
-	int		fd;
-	char	*line;
+// int main(void)
+// {
+// 	int		fd;
+// 	char	*line;
 
-	fd = open("test.txt", O_CREAT | O_TRUNC | O_RDWR, 0644);
-	if (fd < 0)
-		return (1);
-	write(fd, "abcdefghijklmnopqrstuvwxyz", 26);
-	close(fd);
-	fd = open("test.txt", O_RDONLY);
-	while ((line = get_next_line(fd)) != NULL)
-	{
-		printf("[%s]", line);
-		free(line);
-	}
-	if (line == NULL)
-		printf("\nNULL\n");
-	close(fd);
-	return (0);
-}
+// 	fd = open("test.txt", O_CREAT | O_TRUNC | O_RDWR, 0644);
+// 	if (fd < 0)
+// 		return (1);
+// 	write(fd, "abcdefghijklmnopqrstuvwxyz", 26);
+// 	close(fd);
+// 	fd = open("test.txt", O_RDONLY);
+// 	while ((line = get_next_line(fd)) != NULL)
+// 	{
+// 		printf("[%s]", line);
+// 		free(line);
+// 	}
+// 	if (line == NULL)
+// 		printf("\nNULL\n");
+// 	close(fd);
+// 	return (0);
+// }
