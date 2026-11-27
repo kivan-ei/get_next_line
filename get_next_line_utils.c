@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:11:57 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/19 15:30:27 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/27 15:43:12 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*ft_readcpy(char *buffer, int *i, int fd, int *size)
 	str = malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
-	while (buffer[*i] != '\n' && *size > 0)
+	while (buffer[*i] != '\a' && *size > 0)
 	{
 		if (*i == *size)
 		{
