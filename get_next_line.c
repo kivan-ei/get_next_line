@@ -6,12 +6,13 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/27 15:45:12 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/30 16:09:31 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 #include <stddef.h>
+#include <fcntl.h>
 
 char	*get_next_line(int fd)
 {
@@ -20,6 +21,7 @@ char	*get_next_line(int fd)
 	static int	size;
 	char		*str;
 
+	// printf("GNL: fd=%d i=%d size=%d\n", fd, i, size);
 	if (fd < 0)
 		return (NULL);
 	if (i == size)
@@ -27,9 +29,7 @@ char	*get_next_line(int fd)
 		size = read(fd, buffer, BUFFER_SIZE);
 		i = 0;
 	}
-	if (size == 0)
-		return (NULL);
-	if (size == -1)
+	if (size <= 0)
 	{
 		i = 0;
 		size = 0;
@@ -39,18 +39,39 @@ char	*get_next_line(int fd)
 	return (str);
 }
 
-int main(void)
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int	main(void)
 {
 	int		fd;
-	
+	char	*line;
+
 	fd = open("test.txt", O_RDONLY);
-	while (get_next_line(fd) != NULL)
+	if (fd < 0)
+		return (perror("open"), 1);
+
+	printf("Eerste call:\n");
+	line = get_next_line(fd);
+	if (line)
 	{
-		printf("[%s]", get_next_line(fd));
-		free(get_next_line(fd));
+		printf("Resultaat: [%s]\n", line);
+		free(line);
 	}
-	if (get_next_line(fd) == NULL)
-		printf("\nNULL\n");
+	else
+		printf("NULL\n");
+
+	printf("Tweede call:\n");
+	line = get_next_line(fd);
+	if (line)
+	{
+		printf("Resultaat: [%s]\n", line);
+		free(line);
+	}
+	else
+		printf("NULL\n");
+
 	close(fd);
 	return (0);
 }
