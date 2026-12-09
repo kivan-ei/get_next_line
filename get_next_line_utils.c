@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/02 11:11:57 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 12:27:42 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/09 13:40:33 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ char	*ft_readcpy(char *buffer, int *i, int fd, int *size)
 	int		j;
 	char	*str;
 
-	// printf("START: i=%d size=%d\n", *i, *size);
 	j = 0;
 	str = malloc((*size + 1) * sizeof(char));
 	if (!str)
@@ -30,7 +29,6 @@ char	*ft_readcpy(char *buffer, int *i, int fd, int *size)
 	{
 		if (*i == *size)
 		{
-			// printf("READ: j=%d i=%d size=%d\n", j, *i, *size);
 			*size = read(fd, buffer, BUFFER_SIZE);
 			if (*size == -1)
 			{
@@ -59,7 +57,6 @@ char	*ft_readcpy(char *buffer, int *i, int fd, int *size)
 		str[j++] = buffer[(*i)++];
 	}
 	str[j] = '\0';
-	// printf("RETURN: j=%d i=%d size=%d\n", j, *i, *size);
 	return (str);
 }
 

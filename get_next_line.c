@@ -6,7 +6,7 @@
 /*   By: kian <kian@student.42.fr>                    +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 15:49:24 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 12:31:22 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/09 13:24:30 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ char	*get_next_line(int fd)
 	static int	size;
 	char		*str;
 
-	// printf("GNL: fd=%d i=%d size=%d\n", fd, i, size);
 	if (fd < 0)
 		return (NULL);
 	if (i == size)
@@ -42,44 +41,42 @@ char	*get_next_line(int fd)
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "get_next_line.h"
 
-int	main(void)
+static void	print_visible(char *s)
+{
+	int	i;
+
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == '\n')
+			printf("\\n");
+		else
+			putchar(s[i]);
+		i++;
+	}
+}
+
+int	main(int argc, char **argv)
 {
 	int		fd;
+	int		n;
 	char	*line;
 
-	fd = open("test.txt", O_RDONLY);
-	if (fd < 0)
-		return (perror("open"), 1);
-
-	while ((line = get_next_line(fd)))
+	fd = 0;
+	if (argc > 1)
+		fd = open(argv[1], O_RDONLY);
+	n = 1;
+	line = get_next_line(fd);
+	while (line)
 	{
-		printf("[%s]\n", line);
+		printf("[%d] \"", n++);
+		print_visible(line);
+		printf("\"\n");
 		free(line);
+		line = get_next_line(fd);
 	}
-	printf("[%s]\n", line);
-	free(line);
-
-	// printf("Eerste call:\n");
-	// line = get_next_line(fd);
-	// if (line)
-	// {
-	// 	printf("Resultaat: [%s]\n", line);
-	// 	free(line);
-	// }
-	// else
-	// 	printf("NULL\n");
-
-	// printf("Tweede call:\n");
-	// line = get_next_line(fd);
-	// if (line)
-	// {
-	// 	printf("Resultaat: [%s]\n", line);
-	// 	free(line);
-	// }
-	// else
-	// 	printf("NULL\n");
-
-	close(fd);
+	printf("[%d] NULL\n", n);
 	return (0);
 }
